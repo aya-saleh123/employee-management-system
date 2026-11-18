@@ -1,0 +1,38 @@
+package EmployeeInfo;
+
+public class Full_TimeEmployee extends Employee{
+private double bonus ;
+private double basicSalary;
+public Full_TimeEmployee(String name, int age, String position, double basicSalary, double bonus) {
+    super(name, age, position);
+    this.basicSalary = basicSalary;
+    this.bonus = bonus;
+}
+ public double calculateSalary(){
+    return basicSalary+bonus;
+ }
+  
+ public EmployeeType getType(){
+    return EmployeeType.Full_time;
+ }
+ 
+ public double getBonus() {
+    return bonus;
+ }
+ public double getBasicSalary() {
+    return basicSalary;
+ }
+ public void setBonus(double bonus) {
+    if (bonus<0)
+        throw new IllegalArgumentException("Bonus cannot be negative number");
+    this.bonus = bonus;
+ }
+ public void setBasicSalary(double basicSalary) {
+     if (basicSalary<0)
+        throw new IllegalArgumentException("Basic salary cannot be negative number");
+    this.basicSalary = basicSalary;
+ }
+
+ 
+
+}
