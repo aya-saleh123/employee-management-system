@@ -1,10 +1,10 @@
 package src.backend.employee;
-
+import src.department.*;
 public class FullTimeEmployee extends Employee{
 private double bonus ;
 private double basicSalary;
-public FullTimeEmployee(String name, int age, String position, double basicSalary, double bonus) {
-    super(name, age, position);
+public FullTimeEmployee(String name, int age, String position,Department department, double basicSalary, double bonus) {
+    super(name, age, position, department);
     this.basicSalary = basicSalary;
     this.bonus = bonus;
 }

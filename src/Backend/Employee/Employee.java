@@ -1,20 +1,20 @@
 package src.backend.employee;
-
+import src.department.*;
 public abstract class Employee {
-   int count=1;
+   static int count=1; //mariam: I think that static here makes sense 
    private int id;
    private String name ;
    private int age;
    private String position;   // job title of the employee
-  // private Department department;//        //l7d ma department class yt3ml
+   private Department department;      //l7d ma department class yt3ml
 
-   public Employee(String name, int age, String position /*Department department*/ ) {
+   public Employee(String name, int age, String position, Department department ) {
     this.name = name;
     this.age = age;
     this.position = position;
     this.id=count;   //automatic id 
     count=count+1;
-   // this.department=department//
+    this.department=department;
    }
 
    public abstract double calculateSalary();

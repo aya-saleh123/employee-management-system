@@ -1,11 +1,11 @@
 package src.backend.employee;
-
+import src.department.*;
 public class PartTimeEmployee extends Employee{
 private double hourlyPayRate;
 private double hours;
 
-public PartTimeEmployee(String name, int age, String position, double hourlyPayRate, double hours) {
-    super(name, age, position);
+public PartTimeEmployee(String name, int age, String position, Department department, double hourlyPayRate, double hours) {
+    super(name, age, position, department);
     this.hourlyPayRate = hourlyPayRate;
     this.hours = hours;
 }
