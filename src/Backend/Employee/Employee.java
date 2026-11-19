@@ -1,7 +1,7 @@
 package src.Backend.Employee;
 
 public abstract class Employee {
-   int count=1;
+   static int  count=1;
    private int id;
    private String name ;
    private int age;
@@ -12,7 +12,7 @@ public abstract class Employee {
     this.name = name;
     this.age = age;
     this.position = position;
-    this.id=count;   //automatic id 
+    this.id= count;   //automatic id 
     count=count+1;
    // this.department=department//
    }
