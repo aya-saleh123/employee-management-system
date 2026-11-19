@@ -1,4 +1,4 @@
-package EmployeeInfo;
+package src.Backend.Employee;
 
 public abstract class Employee {
    int count=1;

@@ -1,4 +1,4 @@
-package EmployeeInfo;
+package src.Backend.Employee;
 
 public class Full_TimeEmployee extends Employee{
 private double bonus ;

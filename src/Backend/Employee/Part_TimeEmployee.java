@@ -1,4 +1,4 @@
-package EmployeeInfo;
+package src.Backend.Employee;
 
 public class Part_TimeEmployee extends Employee{
 private double hourlyPayRate;
