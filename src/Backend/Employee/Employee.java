@@ -64,7 +64,7 @@ public abstract class Employee {
      for (char c :position.toCharArray()){
         if(!Character.isLetter(c) && c!=' ' )
             throw new IllegalArgumentException("Position must contain only letters");
-    this.position = position;
+    this.position = position; //Yara:  I think this should be outside the loop
    }
 
 

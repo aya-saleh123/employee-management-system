@@ -16,30 +16,78 @@ public class EmployeeManager {
         return true;
     }
     //update an employee
-    public static boolean updateEmployee(int id,String newName,int newAge,String newPosition,DepartmentName newDepartment ,double value1,double value2) 
-    {
-        Employee employee = searchById(id);
-        if(employee == null)
-            return false;
+    
+public static boolean updateEmployee(int id,String newName,int newAge,String newPosition,DepartmentName newDepartment,double value1,double value2) {
+    Employee employee = searchById(id);
+
+    if (employee == null)
+        return false;
+
+    boolean allUpdated = true;
+
+    
+    try {
         employee.setAge(newAge);
+    } catch (IllegalArgumentException e) {
+        allUpdated = false;
+    }
+
+    
+    try {
         employee.setName(newName);
+    } catch (IllegalArgumentException e) {
+        allUpdated = false;
+    }
+
+    
+    try {
         employee.setPosition(newPosition);
+    } catch (IllegalArgumentException e) {
+        allUpdated = false;
+    }
+
+    
+    try {
         employee.getDepartment().setDepartment(newDepartment);
-        if (employee instanceof FullTimeEmployee) 
-        {
-            FullTimeEmployee fullTime = (FullTimeEmployee) employee;
+    } catch (IllegalArgumentException e) {
+        allUpdated = false;
+    }
+
+    
+    if (employee instanceof FullTimeEmployee) {
+        FullTimeEmployee fullTime = (FullTimeEmployee) employee;
+
+        try {
             fullTime.setBasicSalary(value1);
-            fullTime.setBonus(value2);
-        }   
-        else if (employee instanceof PartTimeEmployee) 
-        {
-            PartTimeEmployee partTime = (PartTimeEmployee) employee;
-            partTime.setHourlyPayRate(value1);
-            partTime.setHours(value2);
+        } catch (IllegalArgumentException e) {
+            allUpdated = false;
         }
 
-        return true;
+        try {
+            fullTime.setBonus(value2);
+        } catch (IllegalArgumentException e) {
+            allUpdated = false;
+        }
     }
+    else if (employee instanceof PartTimeEmployee) {
+        PartTimeEmployee partTime = (PartTimeEmployee) employee;
+
+        try {
+            partTime.setHourlyPayRate(value1);
+        } catch (IllegalArgumentException e) {
+            allUpdated = false;
+        }
+
+        try {
+            partTime.setHours(value2);
+        } catch (IllegalArgumentException e) {
+            allUpdated = false;
+        }
+    }
+
+    return allUpdated;
+}
+
 
     //search by ID
     public static Employee searchById(int id)
@@ -91,11 +139,12 @@ public class EmployeeManager {
 
     }
 
-    //get list of all employees
-    public static ArrayList<Employee> getAllEmployees()
+    //get a copy of the list of all employees
+    public ArrayList<Employee> getAllEmployees()
     {
-        return employees;
+        return new ArrayList<>(employees);
     }
+    
     // get employees count 
     public int getEmployeeCount()
     {

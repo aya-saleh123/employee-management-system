@@ -8,6 +8,8 @@ private String departmentId;
     }
 
     public void setDepartment(DepartmentName department) {
+        if (department == null)
+                return ;
         if(department==DepartmentName.IT)
         {
                 this.departmentId = "#01-IT";
