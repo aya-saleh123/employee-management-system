@@ -3,40 +3,38 @@ package src.department;
 public class Department {
 private DepartmentName department;
 private String departmentId;
-    public Department(DepartmentName department, String departmentId) {
-        this.department = department;
-        setDepartmentId(departmentId);
+    public Department(DepartmentName department) {
+        setDepartment(department);
     }
 
-    public void setDepartmentId(String departmentId) {
-        if (departmentId == null || departmentId.isEmpty()) {
-            throw new IllegalArgumentException("Department ID cannot be null or empty");
-        }
-        else 
-        {
+    public void setDepartment(DepartmentName department) {
         if(department==DepartmentName.IT)
         {
                 this.departmentId = "#01-IT";
+                this.department=DepartmentName.IT;
         }
         else if(department==DepartmentName.HumanResources)
         {
                 this.departmentId = "#02-HR";
+                this.department=DepartmentName.HumanResources;
         }
         else if(department==DepartmentName.Finance)
         {
                 this.departmentId = "#03-FIN";
+                this.department=DepartmentName.Finance;
         }
         else if(department==DepartmentName.Marketing)
         {
                 this.departmentId = "#04-MKT";
+                this.department=DepartmentName.Marketing;
         }
         else if(department==DepartmentName.Sales)
         {
                 this.departmentId = "#05-SAL";
+                this.department=DepartmentName.Sales;
 
   
         }
-    }
        
     }
 
