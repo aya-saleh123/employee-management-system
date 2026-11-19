@@ -22,15 +22,15 @@ public class EmployeeManager {
         employee.setAge(newAge);
         employee.setName(newName);
         employee.setPosition(newPosition);
-        if (employee instanceof Full_TimeEmployee) 
+        if (employee instanceof FullTimeEmployee) 
         {
-            Full_TimeEmployee fullTime = (Full_TimeEmployee) employee;
+            FullTimeEmployee fullTime = (FullTimeEmployee) employee;
             fullTime.setBasicSalary(value1);
             fullTime.setBonus(value2);
         }   
-        else if (employee instanceof Part_TimeEmployee) 
+        else if (employee instanceof PartTimeEmployee) 
         {
-            Part_TimeEmployee partTime = (Part_TimeEmployee) employee;
+            PartTimeEmployee partTime = (PartTimeEmployee) employee;
             partTime.setHourlyPayRate(value1);
             partTime.setHours(value2);
         }
@@ -86,7 +86,7 @@ public class EmployeeManager {
     {
         return employees.size();
     }
-    
+
     
 
 }
