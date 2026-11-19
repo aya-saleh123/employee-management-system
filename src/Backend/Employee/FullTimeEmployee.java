@@ -1,9 +1,9 @@
-package src.Backend.Employee;
+package src.backend.employee;
 
-public class Full_TimeEmployee extends Employee{
+public class FullTimeEmployee extends Employee{
 private double bonus ;
 private double basicSalary;
-public Full_TimeEmployee(String name, int age, String position, double basicSalary, double bonus) {
+public FullTimeEmployee(String name, int age, String position, double basicSalary, double bonus) {
     super(name, age, position);
     this.basicSalary = basicSalary;
     this.bonus = bonus;
