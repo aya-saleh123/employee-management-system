@@ -12,7 +12,7 @@ public abstract class Employee {
     this.name = name;
     this.age = age;
     this.position = position;
-    this.id=count;   //automatic id 
+    this.id= count;   //automatic id 
     count=count+1;
     this.department=department;
    }
