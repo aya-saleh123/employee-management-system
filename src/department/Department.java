@@ -38,7 +38,7 @@ private String departmentId;
        
     }
 
-    public DepartmentName getDepartment() {
+    public DepartmentName getDepartmentName() {
         return department;
     }
 }

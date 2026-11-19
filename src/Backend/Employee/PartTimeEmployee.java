@@ -5,10 +5,11 @@ public class PartTimeEmployee extends Employee{
 private double hourlyPayRate;
 private double hours;
 
-public PartTimeEmployee(String name, int age, String position, Department department, double hourlyPayRate, double hours) {
-    super(name, age, position, department);
+public PartTimeEmployee(String name, int age, String position, DepartmentName departmentName, double hourlyPayRate, double hours) {
+    super(name, age, position, departmentName);
     this.hourlyPayRate = hourlyPayRate;
     this.hours = hours;
+    EmployeeManager.addEmployee(this);
 }
 
 public double calculateSalary(){

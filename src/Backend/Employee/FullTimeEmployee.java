@@ -3,10 +3,11 @@ import src.department.*;
 public class FullTimeEmployee extends Employee{
 private double bonus ;
 private double basicSalary;
-public FullTimeEmployee(String name, int age, String position,Department department, double basicSalary, double bonus) {
-    super(name, age, position, department);
+public FullTimeEmployee(String name, int age, String position,DepartmentName departmentName, double basicSalary, double bonus) {
+    super(name, age, position, departmentName);
     this.basicSalary = basicSalary;
     this.bonus = bonus;
+    EmployeeManager.addEmployee(this);
 }
  public double calculateSalary(){
     return basicSalary+bonus;
