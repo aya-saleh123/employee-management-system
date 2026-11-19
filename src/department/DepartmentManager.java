@@ -16,14 +16,29 @@ private String departmentId;
         {
         if(department==Department.IT)
         {
-            
+                this.departmentId = "#01-IT";
         }
+        else if(department==Department.HumanResources)
+        {
+                this.departmentId = "#02-HR";
+        }
+        else if(department==Department.Finance)
+        {
+                this.departmentId = "#03-FIN";
+        }
+        else if(department==Department.Marketing)
+        {
+                this.departmentId = "#04-MKT";
+        }
+        else if(department==Department.Sales)
+        {
+                this.departmentId = "#05-SAL";
 
-        this.departmentId = departmentId;
+  
         }
+    }
        
     }
-
 
     public Department getDepartment() {
         return department;
