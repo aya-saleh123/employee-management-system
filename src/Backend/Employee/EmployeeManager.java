@@ -14,6 +14,7 @@ public class EmployeeManager {
         if (employee == null)
             return false;
         employees.add(employee);
+        saveToFile();
         return true;
     }
     // update an employee
@@ -80,7 +81,7 @@ public class EmployeeManager {
                 allUpdated = false;
             }
         }
-
+        saveToFile();
         return allUpdated;
     }
 
@@ -100,6 +101,7 @@ public class EmployeeManager {
             return false;
         int index = employees.indexOf(employee);
         employees.remove(index);
+        saveToFile();
         return true;
     }
 
