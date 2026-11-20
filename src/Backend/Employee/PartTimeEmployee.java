@@ -1,5 +1,5 @@
-package src.backend.employee;
-import src.department.*;
+package src.Backend.employee;
+import src.Backend.department.*;
 
 public class PartTimeEmployee extends Employee{
 private double hourlyPayRate;

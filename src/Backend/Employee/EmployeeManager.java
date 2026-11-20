@@ -1,137 +1,125 @@
-package src.backend.employee;
+package src.Backend.employee;
 
 import java.util.ArrayList;
-
-import src.department.*;
+import java.io.IOException;
+import src.Backend.FileDatabase.*;
+import src.Backend.department.*;
 
 public class EmployeeManager {
     // list of employees
     private static ArrayList<Employee> employees = new ArrayList<>();
+
     // function that adds an employee to the list
-    public static boolean addEmployee(Employee employee)
-    {
-        if(employee == null)
+    public static boolean addEmployee(Employee employee) {
+        if (employee == null)
             return false;
         employees.add(employee);
         return true;
     }
-    //update an employee
-    
-public static boolean updateEmployee(int id,String newName,int newAge,String newPosition,DepartmentName newDepartment,double value1,double value2) {
-    Employee employee = searchById(id);
+    // update an employee
 
-    if (employee == null)
-        return false;
+    public static boolean updateEmployee(int id, String newName, int newAge, String newPosition,
+            DepartmentName newDepartment, double value1, double value2) {
+        Employee employee = searchById(id);
 
-    boolean allUpdated = true;
+        if (employee == null)
+            return false;
 
-    
-    try {
-        employee.setAge(newAge);
-    } catch (IllegalArgumentException e) {
-        allUpdated = false;
-    }
-
-    
-    try {
-        employee.setName(newName);
-    } catch (IllegalArgumentException e) {
-        allUpdated = false;
-    }
-
-    
-    try {
-        employee.setPosition(newPosition);
-    } catch (IllegalArgumentException e) {
-        allUpdated = false;
-    }
-
-    
-    try {
-        employee.getDepartment().setDepartment(newDepartment);
-    } catch (IllegalArgumentException e) {
-        allUpdated = false;
-    }
-
-    
-    if (employee instanceof FullTimeEmployee) {
-        FullTimeEmployee fullTime = (FullTimeEmployee) employee;
+        boolean allUpdated = true;
 
         try {
-            fullTime.setBasicSalary(value1);
+            employee.setAge(newAge);
         } catch (IllegalArgumentException e) {
             allUpdated = false;
         }
 
         try {
-            fullTime.setBonus(value2);
-        } catch (IllegalArgumentException e) {
-            allUpdated = false;
-        }
-    }
-    else if (employee instanceof PartTimeEmployee) {
-        PartTimeEmployee partTime = (PartTimeEmployee) employee;
-
-        try {
-            partTime.setHourlyPayRate(value1);
+            employee.setName(newName);
         } catch (IllegalArgumentException e) {
             allUpdated = false;
         }
 
         try {
-            partTime.setHours(value2);
+            employee.setPosition(newPosition);
         } catch (IllegalArgumentException e) {
             allUpdated = false;
         }
+
+        try {
+            employee.getDepartment().setDepartment(newDepartment);
+        } catch (IllegalArgumentException e) {
+            allUpdated = false;
+        }
+
+        if (employee instanceof FullTimeEmployee) {
+            FullTimeEmployee fullTime = (FullTimeEmployee) employee;
+
+            try {
+                fullTime.setBasicSalary(value1);
+            } catch (IllegalArgumentException e) {
+                allUpdated = false;
+            }
+
+            try {
+                fullTime.setBonus(value2);
+            } catch (IllegalArgumentException e) {
+                allUpdated = false;
+            }
+        } else if (employee instanceof PartTimeEmployee) {
+            PartTimeEmployee partTime = (PartTimeEmployee) employee;
+
+            try {
+                partTime.setHourlyPayRate(value1);
+            } catch (IllegalArgumentException e) {
+                allUpdated = false;
+            }
+
+            try {
+                partTime.setHours(value2);
+            } catch (IllegalArgumentException e) {
+                allUpdated = false;
+            }
+        }
+
+        return allUpdated;
     }
 
-    return allUpdated;
-}
-
-
-    //search by ID
-    public static Employee searchById(int id)
-    {
-        for(Employee employee : employees)
-        {
-            if(employee.getId() == id)
+    // search by ID
+    public static Employee searchById(int id) {
+        for (Employee employee : employees) {
+            if (employee.getId() == id)
                 return employee;
         }
         return null;
     }
 
-    //Delete Employee
-    public static boolean deleteEmployee(int id)
-    {
+    // Delete Employee
+    public static boolean deleteEmployee(int id) {
         Employee employee = searchById(id);
-        if(employee == null)
+        if (employee == null)
             return false;
         int index = employees.indexOf(employee);
         employees.remove(index);
         return true;
     }
+
     // search by name
-    public static ArrayList<Employee> searchByName(String name)
-    {
+    public static ArrayList<Employee> searchByName(String name) {
         ArrayList<Employee> employeesByName = new ArrayList<>();
-        for(Employee employee : employees)
-        {
-            if (employee.getName().equalsIgnoreCase(name) || employee.getName().toLowerCase().contains(name.toLowerCase()))
-            {
+        for (Employee employee : employees) {
+            if (employee.getName().equalsIgnoreCase(name)
+                    || employee.getName().toLowerCase().contains(name.toLowerCase())) {
                 employeesByName.add(employee);
             }
         }
         return employeesByName;
     }
 
-    // Filter by departement 
-    public static ArrayList<Employee> filterByDepartement(DepartmentName department)
-    {
+    // Filter by departement
+    public static ArrayList<Employee> filterByDepartement(DepartmentName department) {
         ArrayList<Employee> employeesByDepartment = new ArrayList<>();
-        for(Employee employee: employees)
-        {
-            if(employee.getDepartment().getDepartmentName().equals(department))
-            {
+        for (Employee employee : employees) {
+            if (employee.getDepartment().getDepartmentName().equals(department)) {
                 employeesByDepartment.add(employee);
             }
         }
@@ -139,18 +127,40 @@ public static boolean updateEmployee(int id,String newName,int newAge,String new
 
     }
 
-    //get a copy of the list of all employees
-    public ArrayList<Employee> getAllEmployees()
-    {
+    // get a copy of the list of all employees
+    public ArrayList<Employee> getAllEmployees() {
         return new ArrayList<>(employees);
     }
-    
-    // get employees count 
-    public int getEmployeeCount()
-    {
+
+    // get employees count
+    public int getEmployeeCount() {
         return employees.size();
     }
 
-    
+    public static boolean saveToFile() {
+        try {
+            FileHandling.saveEmployees(employees);
+            return true;
+        } catch (IOException e) {
+            System.err.println("Could not save employees: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public static boolean loadFromFile() {
+        try {
+            employees = FileHandling.loadEmployees();
+        } catch (IOException e) {
+            System.err.println("Could not load employees: " + e.getMessage());
+            employees = new ArrayList<>();
+            return false;
+        }
+        // static id counter isn't serialized: continue after the highest saved id
+        int maxId = 0;
+        for (Employee e : employees)
+            maxId = Math.max(maxId, e.getId());
+        Employee.count = maxId + 1;
+        return true;
+    }
 
 }
