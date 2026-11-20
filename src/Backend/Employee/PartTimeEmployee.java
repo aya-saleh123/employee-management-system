@@ -1,4 +1,4 @@
-package src.Backend.employee;
+package src.backend.employee;
 import src.department.*;
 
 public class PartTimeEmployee extends Employee{

@@ -1,4 +1,4 @@
-package src.Backend.employee;
+package src.backend.employee;
 
 public class Main {
  public static void main(String[] args) {
