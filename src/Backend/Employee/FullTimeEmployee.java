@@ -1,4 +1,4 @@
-package src.backend.employee;
+package src.Backend.Employee;
 import src.department.*;
 public class FullTimeEmployee extends Employee{
 private double bonus ;
