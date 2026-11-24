@@ -4,8 +4,12 @@ import javax.swing.*;
 
 import src.Frontend.loginframe.LoginFrame;
 import src.Frontend.mainframe.Theme;
+import src.Frontend.employeetablepanel.EmployeeTablePanel;
+import src.Backend.department.DepartmentName;
 import src.Backend.employee.EmployeeManager;
-
+import src.Backend.employee.FullTimeEmployee;
+import src.Backend.employee.PartTimeEmployee;
+import src.Frontend.dashboardpanel.DashboardPanel;
 public class FrontendApp {
 
     public static void main(String[] args) {
@@ -28,7 +32,7 @@ public class FrontendApp {
             Theme.applySwingDefaults();
 
             EmployeeManager.loadFromFile();
-
+            
             new LoginFrame().setVisible(true);
         });
     }

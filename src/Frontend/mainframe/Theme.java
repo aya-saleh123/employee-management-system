@@ -65,4 +65,15 @@ public class Theme {
         UIManager.put("OptionPane.background", surface());
 
     }
+    public static Color hover() {
+    return dark
+        ? Color.decode("#383052")
+        : Color.decode("#F3EFFF");
+    }
+
+    public static Color selectedRow() {
+        return dark
+            ? Color.decode("#393052")
+            : Color.decode("#F1EDFA");
+        }
 }

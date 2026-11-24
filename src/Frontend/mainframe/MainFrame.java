@@ -5,6 +5,7 @@ import java.awt.*;
 
 import src.Frontend.loginframe.LoginFrame;
 import src.Frontend.dashboardpanel.DashboardPanel;
+import src.Frontend.employeetablepanel.EmployeeTablePanel;
 
 public class MainFrame extends JFrame {
 
@@ -85,11 +86,7 @@ public class MainFrame extends JFrame {
         );
 
         pageHost.add(
-                new SimplePagePanel(
-                        "View Employees",
-                        "Browse and review saved employee records.",
-                        "The employee table will be implemented here."
-                ),
+                new EmployeeTablePanel(this::navigateTo),
                 "View Employees"
         );
 

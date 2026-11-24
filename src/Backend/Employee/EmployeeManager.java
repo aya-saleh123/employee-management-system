@@ -1,9 +1,11 @@
 package src.Backend.employee;
 
 import java.util.ArrayList;
-import java.io.IOException;
+
 import src.Backend.FileDatabase.*;
 import src.Backend.department.*;
+
+import java.io.IOException;
 
 public class EmployeeManager {
     // list of employees
@@ -130,7 +132,7 @@ public class EmployeeManager {
     }
 
     // get a copy of the list of all employees
-    public ArrayList<Employee> getAllEmployees() {
+    public static ArrayList<Employee> getAllEmployees() {
         return new ArrayList<>(employees);
     }
 
