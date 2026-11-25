@@ -4,6 +4,9 @@ import java.util.ArrayList;
 
 import src.Backend.FileDatabase.*;
 import src.Backend.department.*;
+import src.Backend.employee.Employee;
+import src.Backend.employee.FullTimeEmployee;
+import src.Backend.employee.PartTimeEmployee;
 
 import java.io.IOException;
 

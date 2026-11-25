@@ -3,6 +3,7 @@ package src.Backend.employee;
 import java.io.Serializable;
 
 import src.Backend.department.*;
+import src.Backend.employee.EmployeeType;
 
 public abstract class Employee implements Serializable {
     private static final long serialVersionUID = 1L;

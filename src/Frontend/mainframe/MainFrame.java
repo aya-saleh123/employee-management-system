@@ -6,6 +6,7 @@ import java.awt.*;
 import src.Frontend.loginframe.LoginFrame;
 import src.Frontend.dashboardpanel.DashboardPanel;
 import src.Frontend.employeetablepanel.EmployeeTablePanel;
+import src.Frontend.employeetablepanel.EmployeeFormPanel;;
 
 public class MainFrame extends JFrame {
 
@@ -76,14 +77,10 @@ public class MainFrame extends JFrame {
                 "Dashboard"
         );
 
-        pageHost.add(
-                new SimplePagePanel(
-                        "Add Employee",
-                        "Enter the employee's information to create a new record.",
-                        "The employee form will be implemented here."
-                ),
-                "Add Employee"
-        );
+     pageHost.add(
+    new EmployeeFormPanel(),
+    "Add Employee"
+     );
 
         pageHost.add(
                 new EmployeeTablePanel(this::navigateTo),
