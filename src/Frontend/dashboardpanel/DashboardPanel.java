@@ -99,12 +99,12 @@ public class DashboardPanel extends JPanel {
         // NAVIGATION CARDS
 
         JPanel actions = new JPanel(
-                new GridLayout(2, 2, 16, 16));
+                new GridLayout(1, 3, 16, 16));
 
         actions.setOpaque(false);
 
         actions.setMaximumSize(
-                new Dimension(900, 260));
+                new Dimension(900, 170));
 
         actions.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -119,12 +119,6 @@ public class DashboardPanel extends JPanel {
                         "View Employees",
                         "Browse the employee directory.",
                         () -> navigator.accept("View Employees")));
-
-        actions.add(
-                new DashboardActionCard(
-                        "Search & Update",
-                        "Find and edit an employee record.",
-                        () -> navigator.accept("Search & Update")));
 
         actions.add(
                 new DashboardActionCard(

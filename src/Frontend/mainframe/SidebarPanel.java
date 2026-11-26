@@ -67,13 +67,12 @@ public class SidebarPanel extends JPanel {
                 "Dashboard",
                 "Add Employee",
                 "View Employees",
-                "Search & Update",
                 "Departments",
                 "Settings"
         };
 
         String[] symbols = {
-                "⌂", "+", "▤", "⌕", "▦", "⚙"
+                "⌂", "+", "▤", "▦", "⚙"
         };
 
         for (int i = 0; i < items.length; i++) {

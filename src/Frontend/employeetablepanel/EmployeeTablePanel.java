@@ -1,4 +1,3 @@
-
 package src.Frontend.employeetablepanel;
 
 import javax.swing.*;
@@ -12,7 +11,6 @@ import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.function.Consumer;
 
-import src.Backend.department.DepartmentName;
 import src.Backend.employee.Employee;
 import src.Backend.employee.EmployeeManager;
 import src.Backend.employee.FullTimeEmployee;
@@ -67,6 +65,7 @@ public class EmployeeTablePanel extends JPanel {
 
         JPanel header = new JPanel(new BorderLayout());
         header.setBackground(Theme.background());
+
         JPanel titlePanel = new JPanel();
 
         titlePanel.setLayout(new BoxLayout(
@@ -74,6 +73,7 @@ public class EmployeeTablePanel extends JPanel {
         ));
 
         titlePanel.setBackground(Theme.background());
+
         JLabel title = new JLabel("Employee Records");
 
         title.setFont(new Font(
@@ -122,7 +122,10 @@ public class EmployeeTablePanel extends JPanel {
         tableModel = new DefaultTableModel(columns, 0) {
 
             @Override
-            public boolean isCellEditable(int row, int column) {
+            public boolean isCellEditable(
+                    int row,
+                    int column) {
+
                 return false;
             }
         };
@@ -130,10 +133,18 @@ public class EmployeeTablePanel extends JPanel {
         employeeTable = new JTable(tableModel);
 
         employeeTable.setRowHeight(42);
-        employeeTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
-        int[] columnWidths = {65, 155, 60, 135, 145, 125, 115};
+        employeeTable.setAutoResizeMode(
+                JTable.AUTO_RESIZE_OFF
+        );
+
+        int[] columnWidths = {
+                65, 155, 60, 135, 145, 125, 115
+        };
+
         for (int i = 0; i < columnWidths.length; i++) {
-            employeeTable.getColumnModel().getColumn(i)
+
+            employeeTable.getColumnModel()
+                    .getColumn(i)
                     .setPreferredWidth(columnWidths[i]);
         }
 
@@ -152,7 +163,9 @@ public class EmployeeTablePanel extends JPanel {
                 selectedRowColor()
         );
 
-        employeeTable.setSelectionForeground(Theme.text());
+        employeeTable.setSelectionForeground(
+                Theme.text()
+        );
 
         employeeTable.setShowVerticalLines(false);
         employeeTable.setShowHorizontalLines(true);
@@ -161,9 +174,12 @@ public class EmployeeTablePanel extends JPanel {
 
         employeeTable.setFillsViewportHeight(true);
 
-        JTableHeader header = employeeTable.getTableHeader();
+        JTableHeader header =
+                employeeTable.getTableHeader();
 
-        header.setPreferredSize(new Dimension(0, 44));
+        header.setPreferredSize(
+                new Dimension(0, 44)
+        );
 
         header.setFont(new Font(
                 "Inter", Font.BOLD, 13
@@ -189,8 +205,12 @@ public class EmployeeTablePanel extends JPanel {
 
                 JLabel label = (JLabel)
                         super.getTableCellRendererComponent(
-                                table, value, isSelected,
-                                hasFocus, row, column
+                                table,
+                                value,
+                                isSelected,
+                                hasFocus,
+                                row,
+                                column
                         );
 
                 label.setFont(new Font(
@@ -201,9 +221,11 @@ public class EmployeeTablePanel extends JPanel {
                 label.setBackground(tableHeaderColor());
                 label.setOpaque(true);
 
-                label.setBorder(BorderFactory.createEmptyBorder(
-                        0, 10, 0, 10
-                ));
+                label.setBorder(
+                        BorderFactory.createEmptyBorder(
+                                0, 10, 0, 10
+                        )
+                );
 
                 return label;
             }
@@ -225,13 +247,19 @@ public class EmployeeTablePanel extends JPanel {
 
                 Component component =
                         super.getTableCellRendererComponent(
-                                table, value, isSelected,
-                                hasFocus, row, column
+                                table,
+                                value,
+                                isSelected,
+                                hasFocus,
+                                row,
+                                column
                         );
 
-                setBorder(BorderFactory.createEmptyBorder(
-                        0, 10, 0, 10
-                ));
+                setBorder(
+                        BorderFactory.createEmptyBorder(
+                                0, 10, 0, 10
+                        )
+                );
 
                 component.setBackground(
                         isSelected
@@ -245,31 +273,46 @@ public class EmployeeTablePanel extends JPanel {
             }
         };
 
-        for (int i = 0; i < employeeTable.getColumnCount(); i++) {
+        for (int i = 0;
+             i < employeeTable.getColumnCount();
+             i++) {
+
             employeeTable.getColumnModel()
                     .getColumn(i)
                     .setCellRenderer(cellRenderer);
         }
 
-        JScrollPane scrollPane = new JScrollPane(employeeTable);
+        JScrollPane scrollPane =
+                new JScrollPane(employeeTable);
 
-        scrollPane.setBorder(BorderFactory.createEmptyBorder());
+        scrollPane.setBorder(
+                BorderFactory.createEmptyBorder()
+        );
 
-        scrollPane.getViewport().setBackground(Theme.surface());
+        scrollPane.getViewport().setBackground(
+                Theme.surface()
+        );
 
-        JPanel tableCard = new JPanel(new BorderLayout());
+        JPanel tableCard =
+                new JPanel(new BorderLayout());
 
         tableCard.setBackground(Theme.surface());
 
-        tableCard.setBorder(BorderFactory.createLineBorder(
-                Theme.border()
-        ));
+        tableCard.setBorder(
+                BorderFactory.createLineBorder(
+                        Theme.border()
+                )
+        );
 
-        tableCard.add(scrollPane, BorderLayout.CENTER);
+        tableCard.add(
+                scrollPane,
+                BorderLayout.CENTER
+        );
 
         // Empty state
 
-        JPanel emptyPanel = new JPanel(new GridBagLayout());
+        JPanel emptyPanel =
+                new JPanel(new GridBagLayout());
 
         emptyPanel.setBackground(Theme.surface());
 
@@ -287,16 +330,20 @@ public class EmployeeTablePanel extends JPanel {
 
         tableLayout = new CardLayout();
 
-        tableContainer = new JPanel(tableLayout);
+        tableContainer =
+                new JPanel(tableLayout);
 
-        tableContainer.setBackground(Theme.background());
+        tableContainer.setBackground(
+                Theme.background()
+        );
 
         tableContainer.add(tableCard, "TABLE");
         tableContainer.add(emptyPanel, "EMPTY");
 
         add(tableContainer, BorderLayout.CENTER);
 
-        employeeTable.addMouseListener(new MouseAdapter() {
+        employeeTable.addMouseListener(
+                new MouseAdapter() {
 
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -318,11 +365,15 @@ public class EmployeeTablePanel extends JPanel {
 
         footer.setBackground(Theme.background());
 
-        JPanel countPanel = new JPanel(new FlowLayout(
-                FlowLayout.RIGHT, 0, 0
-        ));
+        JPanel countPanel = new JPanel(
+                new FlowLayout(
+                        FlowLayout.RIGHT, 0, 0
+                )
+        );
 
-        countPanel.setBackground(Theme.background());
+        countPanel.setBackground(
+                Theme.background()
+        );
 
         recordCount = new JLabel("0 employees");
 
@@ -334,31 +385,68 @@ public class EmployeeTablePanel extends JPanel {
 
         countPanel.add(recordCount);
 
-        JPanel buttonsPanel = new JPanel(new BorderLayout());
+        JPanel buttonsPanel =
+                new JPanel(new BorderLayout());
 
-        buttonsPanel.setBackground(Theme.background());
-
-        JButton deleteButton = new EmployeeTableButton(
-                "Delete Selected", 165, 42
+        buttonsPanel.setBackground(
+                Theme.background()
         );
 
-        deleteButton.setIcon(new EmployeeTableIcons.TrashIcon());
+        JButton deleteButton =
+                new EmployeeTableButton(
+                        "Delete Selected", 165, 42
+                );
+
+        deleteButton.setIcon(
+                new EmployeeTableIcons.TrashIcon()
+        );
+
         deleteButton.setIconTextGap(9);
 
-        JButton addButton = new EmployeeTableButton(
-                "+  Add Employee", 165, 42
-        );
+        JButton addButton =
+                new EmployeeTableButton(
+                        "+  Add Employee", 165, 42
+                );
+
+        JButton updateButton =
+                new EmployeeTableButton(
+                        "Update Selected", 165, 42
+                );
 
         deleteButton.addActionListener(
                 e -> deleteSelectedEmployee()
+        );
+
+        updateButton.addActionListener(
+                e -> updateSelectedEmployee()
         );
 
         addButton.addActionListener(
                 e -> navigateTo.accept("Add Employee")
         );
 
-        buttonsPanel.add(deleteButton, BorderLayout.WEST);
-        buttonsPanel.add(addButton, BorderLayout.EAST);
+        JPanel leftButtons = new JPanel(
+                new FlowLayout(
+                        FlowLayout.LEFT, 10, 0
+                )
+        );
+
+        leftButtons.setBackground(
+                Theme.background()
+        );
+
+        leftButtons.add(deleteButton);
+        leftButtons.add(updateButton);
+
+        buttonsPanel.add(
+                leftButtons,
+                BorderLayout.WEST
+        );
+
+        buttonsPanel.add(
+                addButton,
+                BorderLayout.EAST
+        );
 
         footer.add(countPanel);
         footer.add(Box.createVerticalStrut(8));
@@ -380,11 +468,13 @@ public class EmployeeTablePanel extends JPanel {
         tableModel.setRowCount(0);
         displayedEmployees.clear();
 
-        String searchText = searchPanel.getSearchText()
-                .trim()
-                .toLowerCase();
+        String searchText =
+                searchPanel.getSearchText()
+                        .trim()
+                        .toLowerCase();
 
-        String selectedDepartment = searchPanel.getSelectedDepartment();
+        String selectedDepartment =
+                searchPanel.getSelectedDepartment();
 
         ArrayList<Employee> employees =
                 EmployeeManager.getAllEmployees();
@@ -395,38 +485,53 @@ public class EmployeeTablePanel extends JPanel {
 
         for (Employee employee : employees) {
 
-            if (employee == null || employee.getDepartment() == null) {
+            if (employee == null ||
+                    employee.getDepartment() == null) {
+
                 continue;
             }
 
-            String employeeName = employee.getName() == null
-                    ? ""
-                    : employee.getName().toLowerCase();
+            String employeeName =
+                    employee.getName() == null
+                            ? ""
+                            : employee.getName().toLowerCase();
 
-            String position = employee.getPosition() == null
-                    ? ""
-                    : employee.getPosition().toLowerCase();
+            String position =
+                    employee.getPosition() == null
+                            ? ""
+                            : employee.getPosition().toLowerCase();
 
-            String departmentName = employee.getDepartment()
-                    .getDepartmentName()
-                    .name();
+            String departmentName =
+                    employee.getDepartment()
+                            .getDepartmentName()
+                            .name();
 
-            String employeeType = employee.getType() == null
-                    ? ""
-                    : employee.getType().toString().toLowerCase();
+            String employeeType =
+                    employee.getType() == null
+                            ? ""
+                            : employee.getType()
+                                    .toString()
+                                    .toLowerCase();
 
             boolean matchesSearch =
-                    String.valueOf(employee.getId()).contains(searchText)
+                    String.valueOf(employee.getId())
+                            .contains(searchText)
                     || employeeName.contains(searchText)
                     || position.contains(searchText)
-                    || departmentName.toLowerCase().contains(searchText)
-                    || String.valueOf(employee.getAge()).contains(searchText)
+                    || departmentName.toLowerCase()
+                            .contains(searchText)
+                    || String.valueOf(employee.getAge())
+                            .contains(searchText)
                     || employeeType.contains(searchText);
 
             boolean matchesDepartment =
                     selectedDepartment == null
-                    || selectedDepartment.equalsIgnoreCase("All Departments")
-                    || departmentName.equalsIgnoreCase(selectedDepartment);
+                    || selectedDepartment.equalsIgnoreCase(
+                            "All Departments"
+                    )
+                    || departmentName.equalsIgnoreCase(
+                            selectedDepartment
+                    );
 
             if (matchesSearch && matchesDepartment) {
 
@@ -439,7 +544,10 @@ public class EmployeeTablePanel extends JPanel {
                         employee.getPosition(),
                         departmentName,
                         employee.getType(),
-                        String.format("%.2f", employee.calculateSalary())
+                        String.format(
+                                "%.2f",
+                                employee.calculateSalary()
+                        )
                 };
 
                 tableModel.addRow(row);
@@ -447,74 +555,125 @@ public class EmployeeTablePanel extends JPanel {
         }
 
         recordCount.setText(
-                displayedEmployees.size() + " employees"
+                displayedEmployees.size()
+                        + " employees"
         );
 
         if (displayedEmployees.isEmpty()) {
-            tableLayout.show(tableContainer, "EMPTY");
+
+            tableLayout.show(
+                    tableContainer,
+                    "EMPTY"
+            );
+
         } else {
-            tableLayout.show(tableContainer, "TABLE");
+
+            tableLayout.show(
+                    tableContainer,
+                    "TABLE"
+            );
         }
     }
 
-
     public Employee getSelectedEmployee() {
 
-        int selectedRow = employeeTable.getSelectedRow();
+        int selectedRow =
+                employeeTable.getSelectedRow();
 
         if (selectedRow == -1) {
             return null;
         }
 
         int modelRow =
-                employeeTable.convertRowIndexToModel(selectedRow);
+                employeeTable.convertRowIndexToModel(
+                        selectedRow
+                );
 
         return displayedEmployees.get(modelRow);
     }
 
     private void showEmployeeDetails() {
 
-        Employee employee = getSelectedEmployee();
+        Employee employee =
+                getSelectedEmployee();
 
         if (employee == null) {
             return;
         }
 
-        StringBuilder details = new StringBuilder();
-        details.append("Employee ID: ").append(employee.getId())
-                .append("\nName: ").append(employee.getName())
-                .append("\nAge: ").append(employee.getAge())
-                .append("\nPosition: ").append(employee.getPosition())
-                .append("\nDepartment: ").append(employee.getDepartment().getDepartmentName())
-                .append("\nEmployee Type: ").append(employee.getType());
+        StringBuilder details =
+                new StringBuilder();
+
+        details.append("Employee ID: ")
+                .append(employee.getId())
+                .append("\nName: ")
+                .append(employee.getName())
+                .append("\nAge: ")
+                .append(employee.getAge())
+                .append("\nPosition: ")
+                .append(employee.getPosition())
+                .append("\nDepartment: ")
+                .append(employee.getDepartment()
+                        .getDepartmentName())
+                .append("\nEmployee Type: ")
+                .append(employee.getType());
 
         if (employee instanceof FullTimeEmployee) {
-            FullTimeEmployee fullTime = (FullTimeEmployee) employee;
-            details.append("\nBasic Salary: ").append(String.format("%.2f", fullTime.getBasicSalary()))
-                    .append("\nBonus: ").append(String.format("%.2f", fullTime.getBonus()));
+
+            FullTimeEmployee fullTime =
+                    (FullTimeEmployee) employee;
+
+            details.append("\nBasic Salary: ")
+                    .append(String.format(
+                            "%.2f",
+                            fullTime.getBasicSalary()
+                    ))
+                    .append("\nBonus: ")
+                    .append(String.format(
+                            "%.2f",
+                            fullTime.getBonus()
+                    ));
+
         } else if (employee instanceof PartTimeEmployee) {
-            PartTimeEmployee partTime = (PartTimeEmployee) employee;
-            details.append("\nHourly Pay Rate: ").append(String.format("%.2f", partTime.getHourlyPayRate()))
-                    .append("\nHours: ").append(String.format("%.2f", partTime.getHours()));
+
+            PartTimeEmployee partTime =
+                    (PartTimeEmployee) employee;
+
+            details.append("\nHourly Pay Rate: ")
+                    .append(String.format(
+                            "%.2f",
+                            partTime.getHourlyPayRate()
+                    ))
+                    .append("\nHours: ")
+                    .append(String.format(
+                            "%.2f",
+                            partTime.getHours()
+                    ));
         }
 
         details.append("\nTotal Salary: ")
-                .append(String.format("%.2f", employee.calculateSalary()));
+                .append(String.format(
+                        "%.2f",
+                        employee.calculateSalary()
+                ));
 
-        EmployeeTableDialogs.showThemedMessage(this,
+        EmployeeTableDialogs.showThemedMessage(
+                this,
                 "Employee Information",
                 details.toString(),
                 JOptionPane.INFORMATION_MESSAGE
         );
     }
 
-    private void deleteSelectedEmployee() {
+    private void updateSelectedEmployee() {
 
-        Employee employee = getSelectedEmployee();
+        Employee employee =
+                getSelectedEmployee();
 
         if (employee == null) {
 
-            EmployeeTableDialogs.showThemedMessage(this,
+            EmployeeTableDialogs.showThemedMessage(
+                    this,
                     "No Employee Selected",
                     "Please select an employee first.",
                     JOptionPane.WARNING_MESSAGE
@@ -523,26 +682,73 @@ public class EmployeeTablePanel extends JPanel {
             return;
         }
 
-        boolean confirmed = EmployeeTableDialogs.showThemedConfirmation(this,
-                "Confirm Deletion",
-                "Are you sure you want to delete "
-                        + employee.getName() + "?\n"
-                        + "This action cannot be undone."
+        Window owner = SwingUtilities.getWindowAncestor(this);
+
+        JDialog dialog = new JDialog(
+                owner,
+                "Update Employee",
+                Dialog.ModalityType.APPLICATION_MODAL
         );
+
+        EmployeeFormPanel updateForm = new EmployeeFormPanel(
+                true,
+                () -> {
+                    dialog.dispose();
+                    refreshTable();
+                }
+        );
+
+        updateForm.loadEmployeeForUpdate(employee);
+
+        dialog.setContentPane(updateForm);
+        dialog.setSize(760, 650);
+        dialog.setMinimumSize(new Dimension(650, 560));
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
+    }
+
+    private void deleteSelectedEmployee() {
+
+        Employee employee =
+                getSelectedEmployee();
+
+        if (employee == null) {
+
+            EmployeeTableDialogs.showThemedMessage(
+                    this,
+                    "No Employee Selected",
+                    "Please select an employee first.",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            return;
+        }
+
+        boolean confirmed =
+                EmployeeTableDialogs.showThemedConfirmation(
+                        this,
+                        "Confirm Deletion",
+                        "Are you sure you want to delete "
+                                + employee.getName()
+                                + "?\n"
+                                + "This action cannot be undone."
+                );
 
         if (!confirmed) {
             return;
         }
 
-        boolean deleted = EmployeeManager.deleteEmployee(
-                employee.getId()
-        );
+        boolean deleted =
+                EmployeeManager.deleteEmployee(
+                        employee.getId()
+                );
 
         if (deleted) {
 
             refreshTable();
 
-            EmployeeTableDialogs.showThemedMessage(this,
+            EmployeeTableDialogs.showThemedMessage(
+                    this,
                     "Success",
                     "Employee deleted successfully.",
                     JOptionPane.INFORMATION_MESSAGE
@@ -550,7 +756,8 @@ public class EmployeeTablePanel extends JPanel {
 
         } else {
 
-            EmployeeTableDialogs.showThemedMessage(this,
+            EmployeeTableDialogs.showThemedMessage(
+                    this,
                     "Error",
                     "Could not delete employee.",
                     JOptionPane.ERROR_MESSAGE

@@ -6,7 +6,7 @@ import java.awt.*;
 import src.Frontend.loginframe.LoginFrame;
 import src.Frontend.dashboardpanel.DashboardPanel;
 import src.Frontend.employeetablepanel.EmployeeTablePanel;
-import src.Frontend.employeetablepanel.EmployeeFormPanel;;
+import src.Frontend.employeetablepanel.EmployeeFormPanel;
 
 public class MainFrame extends JFrame {
 
@@ -23,10 +23,15 @@ public class MainFrame extends JFrame {
 
         setTitle("Employee Management System");
 
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(
+                JFrame.EXIT_ON_CLOSE
+        );
 
         setSize(1280, 800);
-        setMinimumSize(new Dimension(1050, 680));
+
+        setMinimumSize(
+                new Dimension(1050, 680)
+        );
 
         setLocationRelativeTo(null);
 
@@ -35,11 +40,11 @@ public class MainFrame extends JFrame {
 
     private void rebuildShell() {
 
-        JPanel shell = new JPanel(new BorderLayout());
+        JPanel shell =
+                new JPanel(new BorderLayout());
 
         shell.setBackground(Theme.background());
 
-        // Sidebar
         SidebarPanel sidebar = new SidebarPanel(
                 currentPage,
                 this::navigateTo,
@@ -47,12 +52,13 @@ public class MainFrame extends JFrame {
                 this::logout
         );
 
-        // Main content
         pageLayout = new CardLayout();
 
         pageHost = new JPanel(pageLayout);
 
-        pageHost.setBackground(Theme.background());
+        pageHost.setBackground(
+                Theme.background()
+        );
 
         addPages();
 
@@ -61,7 +67,10 @@ public class MainFrame extends JFrame {
 
         setContentPane(shell);
 
-        pageLayout.show(pageHost, currentPage);
+        pageLayout.show(
+                pageHost,
+                currentPage
+        );
 
         revalidate();
         repaint();
@@ -77,23 +86,16 @@ public class MainFrame extends JFrame {
                 "Dashboard"
         );
 
-     pageHost.add(
-    new EmployeeFormPanel(),
-    "Add Employee"
-     );
-
         pageHost.add(
-                new EmployeeTablePanel(this::navigateTo),
-                "View Employees"
+                new EmployeeFormPanel(),
+                "Add Employee"
         );
 
         pageHost.add(
-                new SimplePagePanel(
-                        "Search & Update",
-                        "Find an employee and update their information.",
-                        "The search and update form will be implemented here."
+                new EmployeeTablePanel(
+                        this::navigateTo
                 ),
-                "Search & Update"
+                "View Employees"
         );
 
         pageHost.add(
