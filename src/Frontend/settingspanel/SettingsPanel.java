@@ -4,34 +4,14 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.util.function.Consumer;
-
 import src.Frontend.mainframe.Theme;
-
-/**
- * Settings page.
- *
- * Sections:
- *  1. Appearance          - Light / Dark segmented switch
- *  2. Account information - username, role, change password
- *  3. Session             - log out
- *
- * Follows the same design language as DepartmentPanel:
- * Poppins 24 heading, Inter body text, 10px cards, 1px borders,
- * 42px buttons, purple as the only dominant colour.
- */
 public class SettingsPanel extends JPanel {
-
-    private static final Color SUCCESS = Color.decode("#10B981");
-    private static final Color ERROR = Color.decode("#EF4444");
 
     private static final int CONTENT_WIDTH = 820;
 
     private final String username;
     private final Consumer<Boolean> onThemeChange;
     private final Runnable onLogout;
-
-    private JLabel statusLabel;
-    private Timer statusTimer;
 
     /**
      * @param username      logged-in user
@@ -198,22 +178,6 @@ public class SettingsPanel extends JPanel {
         card.add(infoRow("Username", username, null, true));
         card.add(infoRow("Role", "Administrator", null, true));
 
-        ActionButton changePassword = new ActionButton(
-                "Change Password", ActionButton.Kind.SECONDARY);
-        changePassword.setPreferredSize(new Dimension(160, 42));
-        changePassword.addActionListener(e -> showChangePasswordDialog());
-
-        card.add(infoRow("Password", "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
-                changePassword, false));
-
-        statusLabel = new JLabel(" ");
-        statusLabel.setFont(new Font("Inter", Font.PLAIN, 13));
-        statusLabel.setForeground(SUCCESS);
-        statusLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        card.add(Box.createVerticalStrut(10));
-        card.add(statusLabel);
-
         return card;
     }
 
@@ -285,165 +249,6 @@ public class SettingsPanel extends JPanel {
         return card;
     }
 
-    // ================= CHANGE PASSWORD DIALOG =================
-
-    private void showChangePasswordDialog() {
-
-        Window owner = SwingUtilities.getWindowAncestor(this);
-
-        JDialog dialog = new JDialog(
-                owner, "Change Password", Dialog.ModalityType.APPLICATION_MODAL);
-
-        dialog.setResizable(false);
-
-        JPanel content = new JPanel();
-        content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
-        content.setBackground(Theme.surface());
-        content.setBorder(new EmptyBorder(24, 26, 22, 26));
-
-        JLabel heading = new JLabel("Change Password");
-        heading.setFont(new Font("Poppins", Font.BOLD, 18));
-        heading.setForeground(Theme.text());
-        heading.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        JLabel hint = new JLabel("Use at least 6 characters.");
-        hint.setFont(new Font("Inter", Font.PLAIN, 13));
-        hint.setForeground(Theme.muted());
-        hint.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        JPasswordField current = passwordField();
-        JPasswordField next = passwordField();
-        JPasswordField confirm = passwordField();
-
-        JCheckBox show = new JCheckBox("Show passwords");
-        show.setOpaque(false);
-        show.setFont(new Font("Inter", Font.PLAIN, 12));
-        show.setForeground(Theme.muted());
-        show.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        char echo = current.getEchoChar();
-
-        show.addActionListener(e -> {
-            char c = show.isSelected() ? (char) 0 : echo;
-            current.setEchoChar(c);
-            next.setEchoChar(c);
-            confirm.setEchoChar(c);
-        });
-
-        JLabel error = new JLabel(" ");
-        error.setFont(new Font("Inter", Font.PLAIN, 12));
-        error.setForeground(ERROR);
-        error.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        ActionButton cancel = new ActionButton(
-                "Cancel", ActionButton.Kind.SECONDARY);
-        cancel.setPreferredSize(new Dimension(110, 42));
-        cancel.addActionListener(e -> dialog.dispose());
-
-        ActionButton save = new ActionButton(
-                "Update Password", ActionButton.Kind.PRIMARY);
-        save.setPreferredSize(new Dimension(160, 42));
-
-        save.addActionListener(e -> {
-
-            String cur = new String(current.getPassword());
-            String nw = new String(next.getPassword());
-            String cf = new String(confirm.getPassword());
-
-            String problem = validate(cur, nw, cf);
-
-            if (problem != null) {
-                error.setText(problem);
-                return;
-            }
-
-            AccountStore.changePassword(nw);
-            dialog.dispose();
-            showStatus("Password updated successfully.");
-        });
-
-        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
-        buttons.setOpaque(false);
-        buttons.setAlignmentX(Component.LEFT_ALIGNMENT);
-        buttons.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
-        buttons.add(cancel);
-        buttons.add(save);
-
-        content.add(heading);
-        content.add(Box.createVerticalStrut(4));
-        content.add(hint);
-        content.add(Box.createVerticalStrut(20));
-
-        content.add(fieldLabel("Current password"));
-        content.add(Box.createVerticalStrut(6));
-        content.add(current);
-        content.add(Box.createVerticalStrut(14));
-
-        content.add(fieldLabel("New password"));
-        content.add(Box.createVerticalStrut(6));
-        content.add(next);
-        content.add(Box.createVerticalStrut(14));
-
-        content.add(fieldLabel("Confirm new password"));
-        content.add(Box.createVerticalStrut(6));
-        content.add(confirm);
-        content.add(Box.createVerticalStrut(10));
-
-        content.add(show);
-        content.add(Box.createVerticalStrut(8));
-        content.add(error);
-        content.add(Box.createVerticalStrut(12));
-        content.add(buttons);
-
-        dialog.setContentPane(content);
-        dialog.getRootPane().setDefaultButton(save);
-        dialog.setMinimumSize(new Dimension(400, 0));
-        dialog.pack();
-        dialog.setLocationRelativeTo(owner);
-
-        SwingUtilities.invokeLater(current::requestFocusInWindow);
-
-        dialog.setVisible(true);
-    }
-
-    private String validate(String current, String next, String confirm) {
-
-        if (current.isEmpty() || next.isEmpty() || confirm.isEmpty()) {
-            return "Please fill in all fields.";
-        }
-
-        if (!AccountStore.verify(current)) {
-            return "Current password is incorrect.";
-        }
-
-        if (next.length() < 6) {
-            return "New password must be at least 6 characters.";
-        }
-
-        if (next.equals(current)) {
-            return "New password must be different from the current one.";
-        }
-
-        if (!next.equals(confirm)) {
-            return "New passwords do not match.";
-        }
-
-        return null;
-    }
-
-    private void showStatus(String message) {
-
-        statusLabel.setText(message);
-
-        if (statusTimer != null) {
-            statusTimer.stop();
-        }
-
-        statusTimer = new Timer(4000, e -> statusLabel.setText(" "));
-        statusTimer.setRepeats(false);
-        statusTimer.start();
-    }
-
     // ================= SMALL HELPERS =================
 
     private JLabel sectionTitle(String text) {
@@ -462,35 +267,6 @@ public class SettingsPanel extends JPanel {
         label.setForeground(Theme.muted());
         label.setAlignmentX(Component.LEFT_ALIGNMENT);
         return label;
-    }
-
-    private JLabel fieldLabel(String text) {
-
-        JLabel label = new JLabel(text);
-        label.setFont(new Font("Inter", Font.BOLD, 13));
-        label.setForeground(Theme.text());
-        label.setAlignmentX(Component.LEFT_ALIGNMENT);
-        return label;
-    }
-
-    private JPasswordField passwordField() {
-
-        JPasswordField field = new JPasswordField();
-
-        field.setFont(new Font("Inter", Font.PLAIN, 14));
-        field.setForeground(Theme.text());
-        field.setBackground(Theme.dark ? Theme.DARK_SUBTLE : Theme.surface());
-        field.setCaretColor(Theme.PRIMARY);
-
-        field.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(Theme.border()),
-                new EmptyBorder(0, 12, 0, 12)));
-
-        field.setPreferredSize(new Dimension(348, 40));
-        field.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
-        field.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        return field;
     }
 
     private static String capitalize(String text) {

@@ -9,7 +9,6 @@ import src.Frontend.dashboardpanel.DashboardPanel;
 import src.Frontend.employeetablepanel.EmployeeTablePanel;
 import src.Frontend.employeetablepanel.EmployeeFormPanel;
 import src.Frontend.departmentpanel.DepartmentPanel;
-import src.Frontend.settingspanel.SettingsPanel;
 
 public class MainFrame extends JFrame {
 
