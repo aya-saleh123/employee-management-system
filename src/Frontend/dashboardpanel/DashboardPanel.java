@@ -13,8 +13,6 @@ public class DashboardPanel extends JPanel {
             String username,
             Consumer<String> navigator) {
 
-        setLayout(new BorderLayout());
-
         setBackground(Theme.background());
 
         setBorder(
@@ -126,52 +124,19 @@ public class DashboardPanel extends JPanel {
 
         content.add(actions);
 
-        content.add(Box.createVerticalStrut(28));
+        // Center the content vertically (left-aligned horizontally)
+        setLayout(new GridBagLayout());
 
-        // WORKSPACE INFORMATION
+        GridBagConstraints gbc = new GridBagConstraints();
 
-        JPanel note = new JPanel(new BorderLayout());
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.weightx = 1;
+        gbc.weighty = 1;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.anchor = GridBagConstraints.CENTER;
 
-        note.setBackground(Theme.subtle());
+        add(content, gbc);
 
-        note.setBorder(
-                new EmptyBorder(17, 19, 17, 19));
-
-        note.setMaximumSize(
-                new Dimension(900, 75));
-
-        note.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        JPanel noteContent = new JPanel();
-
-        noteContent.setOpaque(false);
-
-        noteContent.setLayout(
-                new BoxLayout(noteContent, BoxLayout.Y_AXIS));
-
-        JLabel noteTitle = new JLabel("Your workspace");
-
-        noteTitle.setFont(
-                new Font("SansSerif", Font.BOLD, 14));
-
-        noteTitle.setForeground(Theme.text());
-
-        JLabel noteDescription = new JLabel(
-                "Use the navigation menu to access employee and department records.");
-
-        noteDescription.setFont(
-                new Font("SansSerif", Font.PLAIN, 12));
-
-        noteDescription.setForeground(Theme.muted());
-
-        noteContent.add(noteTitle);
-        noteContent.add(Box.createVerticalStrut(5));
-        noteContent.add(noteDescription);
-
-        note.add(noteContent, BorderLayout.CENTER);
-
-        content.add(note);
-
-        add(content, BorderLayout.NORTH);
     }
 }

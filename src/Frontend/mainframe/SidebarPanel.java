@@ -146,6 +146,30 @@ public class SidebarPanel extends JPanel {
         );
 
         bottom.add(logoutButton);
+        bottom.add(Box.createVerticalStrut(7));
+
+        RoundedNavButton exitButton =
+                new RoundedNavButton(
+                        "✕    Exit",
+                        false
+                );
+
+        exitButton.addActionListener(e -> {
+
+            int choice = JOptionPane.showConfirmDialog(
+                    SwingUtilities.getWindowAncestor(this),
+                    "Are you sure you want to exit?",
+                    "Confirm exit",
+                    JOptionPane.YES_NO_OPTION,
+                    JOptionPane.QUESTION_MESSAGE
+            );
+
+            if (choice == JOptionPane.YES_OPTION) {
+                System.exit(0);
+            }
+        });
+
+        bottom.add(exitButton);
 
         add(bottom, BorderLayout.SOUTH);
     }
