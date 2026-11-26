@@ -1,4 +1,4 @@
-package src.Backend.department;
+package src.backend.department;
 
 import java.io.Serializable;
 

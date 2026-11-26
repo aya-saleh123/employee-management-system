@@ -1,8 +1,8 @@
-package src.Backend.employee;
+package src.backend.employee;
 
 import java.io.File;
 import java.util.ArrayList;
-import src.Backend.department.DepartmentName;
+import src.backend.department.DepartmentName;
 
 public class Main {
 

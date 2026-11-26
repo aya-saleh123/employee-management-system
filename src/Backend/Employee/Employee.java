@@ -1,6 +1,6 @@
-package src.Backend.employee;
+package src.backend.employee;
 
-import src.Backend.department.*;
+import src.backend.department.*;
 import java.io.Serializable;
 
 public abstract class Employee implements Serializable {

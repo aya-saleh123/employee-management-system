@@ -1,9 +1,8 @@
-package src.Backend.employee;
-
+package src.backend.employee;
 import java.util.ArrayList;
 import java.io.IOException;
-import src.Backend.FileDatabase.*;
-import src.Backend.department.*;
+import src.backend.FileDatabase.*;
+import src.backend.department.*;
 
 public class EmployeeManager {
     // list of employees
