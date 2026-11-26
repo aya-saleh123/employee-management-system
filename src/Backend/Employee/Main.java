@@ -1,8 +1,13 @@
-package src.backend.employee;
+package src.Backend.employee;
 
 import java.io.File;
 import java.util.ArrayList;
-import src.backend.department.DepartmentName;
+
+import src.Backend.department.DepartmentName;
+import src.Backend.employee.Employee;
+import src.Backend.employee.EmployeeManager;
+import src.Backend.employee.FullTimeEmployee;
+import src.Backend.employee.PartTimeEmployee;
 
 public class Main {
 
@@ -15,7 +20,7 @@ public class Main {
 
         // 1. startup: load whatever was saved last time (empty if no file)
         boolean ok = EmployeeManager.loadFromFile();
-        ArrayList<Employee> list = new EmployeeManager().getAllEmployees();
+        ArrayList<Employee> list = EmployeeManager.getAllEmployees();
         System.out.println("Load ok = " + ok + ", employees loaded = " + list.size());
         printAll("Loaded at startup");
 
@@ -61,7 +66,7 @@ public class Main {
 
     private static String snapshot() {
         StringBuilder sb = new StringBuilder();
-        for (Employee e : new EmployeeManager().getAllEmployees()) {
+        for (Employee e : EmployeeManager.getAllEmployees()) {
             if (sb.length() > 0) sb.append("\n");
             sb.append(describe(e));
         }

@@ -1,8 +1,13 @@
-package src.backend.employee;
+package src.Backend.employee;
 import java.util.ArrayList;
+
+import src.Backend.FileDatabase.*;
+import src.Backend.department.*;
+import src.Backend.employee.Employee;
+import src.Backend.employee.FullTimeEmployee;
+import src.Backend.employee.PartTimeEmployee;
+
 import java.io.IOException;
-import src.backend.FileDatabase.*;
-import src.backend.department.*;
 
 public class EmployeeManager {
     // list of employees
@@ -129,7 +134,7 @@ public class EmployeeManager {
     }
 
     // get a copy of the list of all employees
-    public ArrayList<Employee> getAllEmployees() {
+    public static ArrayList<Employee> getAllEmployees() {
         return new ArrayList<>(employees);
     }
 
