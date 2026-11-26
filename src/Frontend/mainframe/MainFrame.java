@@ -4,10 +4,12 @@ import javax.swing.*;
 import java.awt.*;
 
 import src.Frontend.loginframe.LoginFrame;
+import src.Frontend.settingspanel.SettingsPanel;
 import src.Frontend.dashboardpanel.DashboardPanel;
 import src.Frontend.employeetablepanel.EmployeeTablePanel;
 import src.Frontend.employeetablepanel.EmployeeFormPanel;
 import src.Frontend.departmentpanel.DepartmentPanel;
+import src.Frontend.settingspanel.SettingsPanel;
 
 public class MainFrame extends JFrame {
 
@@ -104,11 +106,11 @@ public class MainFrame extends JFrame {
         "Departments"
 );
 
-        pageHost.add(
-                new SimplePagePanel(
-                        "Settings",
-                        "Manage application preferences.",
-                        "Application settings will be implemented here."
+          pageHost.add(
+                new SettingsPanel(
+                        username,
+                        this::setTheme,
+                        this::logout
                 ),
                 "Settings"
         );
@@ -119,6 +121,15 @@ public class MainFrame extends JFrame {
         currentPage = page;
 
         rebuildShell();
+    }
+        private void setTheme(boolean dark) {
+
+        if (Theme.dark != dark) {
+
+            Theme.dark = dark;
+
+            rebuildShell();
+        }
     }
 
     private void toggleTheme() {
