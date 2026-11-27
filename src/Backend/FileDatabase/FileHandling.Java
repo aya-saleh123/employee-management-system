@@ -13,14 +13,13 @@ public class FileHandling {
         try (ObjectOutputStream out = new ObjectOutputStream(Files.newOutputStream(temp))) {
             out.writeObject(employees);
         }
-        // replace the old file only after the new one is fully written
         Files.move(temp, target, StandardCopyOption.REPLACE_EXISTING);
     }
 
     @SuppressWarnings("unchecked")
     public static ArrayList<Employee> loadEmployees() throws IOException {
         Path file = Paths.get(FILE_NAME);
-        if (!Files.exists(file))                 // first launch: start empty
+        if (!Files.exists(file))
             return new ArrayList<>();
         try (ObjectInputStream in = new ObjectInputStream(Files.newInputStream(file))) {
             return (ArrayList<Employee>) in.readObject();

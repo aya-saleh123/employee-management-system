@@ -20,20 +20,12 @@ public class MainFrame extends JFrame {
     private CardLayout pageLayout;
 
     public MainFrame(String username) {
-
         this.username = username;
 
         setTitle("Employee Management System");
-
-        setDefaultCloseOperation(
-                JFrame.EXIT_ON_CLOSE
-        );
-
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1280, 800);
-
-        setMinimumSize(
-                new Dimension(1050, 680)
-        );
+        setMinimumSize(new Dimension(1050, 680));
 
         setLocationRelativeTo(null);
 

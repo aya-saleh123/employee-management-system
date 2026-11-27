@@ -18,26 +18,12 @@ public class SidebarPanel extends JPanel {
         setPreferredSize(new Dimension(225, 0));
         setBackground(Theme.sidebar());
 
-        setBorder(
-                BorderFactory.createMatteBorder(
-                        0, 0, 0, 1, Theme.border()
-                )
-        );
-
-        buildNavigation(
-                currentPage,
-                onNavigate
-        );
-
-        buildBottomActions(
-                onThemeToggle,
-                onLogout
-        );
+        setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, Theme.border()));
+        buildNavigation(currentPage,onNavigate);
+        buildBottomActions(onThemeToggle,onLogout);
     }
 
-    private void buildNavigation(
-            String currentPage,
-            Consumer<String> onNavigate) {
+    private void buildNavigation(String currentPage,Consumer<String> onNavigate) {
 
         JPanel top = new JPanel();
 

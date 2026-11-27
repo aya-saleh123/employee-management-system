@@ -16,15 +16,9 @@ public class RoundedNavButton extends JButton {
 
         setHorizontalAlignment(SwingConstants.LEFT);
 
-        setFont(new Font(
-                "SansSerif",
-                selected ? Font.BOLD : Font.PLAIN,
-                13
-        ));
+        setFont(new Font("SansSerif",selected ? Font.BOLD : Font.PLAIN,13));
 
-        setForeground(
-                selected ? Color.WHITE : Theme.text()
-        );
+        setForeground(selected ? Color.WHITE : Theme.text());
 
         setFocusPainted(false);
         setBorderPainted(false);
