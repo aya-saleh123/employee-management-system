@@ -501,9 +501,10 @@ public class EmployeeTablePanel extends JPanel {
                             .getDepartmentName()
                             .name();
 
+            // ID must match exactly; name can match partially.
             boolean matchesSearch =
                     String.valueOf(employee.getId())
-                            .contains(searchText)
+                            .equals(searchText)
                     || employeeName.contains(searchText);
 
             boolean matchesDepartment =
