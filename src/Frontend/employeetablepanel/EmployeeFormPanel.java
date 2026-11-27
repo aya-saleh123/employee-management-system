@@ -425,8 +425,6 @@ public class EmployeeFormPanel extends JPanel {
 
             } else {
 
-                // Backend generates the ID automatically
-
                 if (fullTime) {
 
                     new FullTimeEmployee(

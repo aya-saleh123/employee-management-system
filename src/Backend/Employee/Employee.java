@@ -1,7 +1,7 @@
+
 package src.Backend.employee;
 
 import java.io.Serializable;
-
 import src.Backend.department.*;
 
 public abstract class Employee implements Serializable {
@@ -57,26 +57,35 @@ public abstract class Employee implements Serializable {
     }
 
     public void setName(String name) {
-        this.name = validateText(name, "Name");
+        this.name = validateName(name);
     }
 
     public void setAge(int age) {
+        validateAge(age);
+        this.age = age;
+    }
 
+    public void setPosition(String position) {
+        this.position = validatePosition(position);
+    }
+
+    public static String validateName(String name) {
+        return validateText(name, "Name");
+    }
+
+    public static void validateAge(int age) {
         if (age < 16 || age > 60) {
             throw new IllegalArgumentException(
                     "Age must be between 16 and 60."
             );
         }
-
-        this.age = age;
     }
 
-    public void setPosition(String position) {
-        this.position =
-                validateText(position, "Position");
+    public static String validatePosition(String position) {
+        return validateText(position, "Position");
     }
 
-    private String validateText(
+    private static String validateText(
             String text,
             String fieldName) {
 

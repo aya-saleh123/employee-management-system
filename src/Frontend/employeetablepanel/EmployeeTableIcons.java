@@ -11,7 +11,6 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 
-/** Custom icons used by the employee table and its dialogs. */
 public final class EmployeeTableIcons {
     private EmployeeTableIcons() { }
 

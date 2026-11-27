@@ -1,3 +1,4 @@
+
 package src.Backend.employee;
 
 import java.util.ArrayList;
@@ -22,71 +23,40 @@ public class EmployeeManager {
         return true;
     }
 
-    public static boolean updateEmployee(
-            int id,
-            String newName,
-            int newAge,
-            String newPosition,
-            DepartmentName newDepartment,
-            double value1,
-            double value2) {
+    public static boolean updateEmployee(int id,String newName,int newAge,String newPosition,DepartmentName newDepartment,double value1,double value2) {
 
         Employee employee = searchById(id);
 
         if (employee == null || newDepartment == null)
             return false;
 
-        String normalizedName;
-        String normalizedPosition;
-
         try {
+            
+            Employee.validateName(newName);
+            Employee.validateAge(newAge);
+            Employee.validatePosition(newPosition);
 
-            normalizedName =
-                    validateText(newName, "Name");
+            if (employee instanceof FullTimeEmployee) {
 
-            normalizedPosition =
-                    validateText(newPosition, "Position");
+                FullTimeEmployee.validateBasicSalary(value1);
+                FullTimeEmployee.validateBonus(value2);
+
+            } else if (employee instanceof PartTimeEmployee) {
+
+                PartTimeEmployee.validateHourlyPayRate(value1);
+                PartTimeEmployee.validateHours(value2);
+            }
 
         } catch (IllegalArgumentException e) {
             return false;
         }
 
-        if (newAge < 16 || newAge > 60
-                || !Double.isFinite(value1)
-                || !Double.isFinite(value2)) {
 
-            return false;
-        }
-
-        if (employee instanceof FullTimeEmployee) {
-
-            if (value1 <= 0
-                    || value1 > 1_000_000
-                    || value2 < 0
-                    || value2 > 1_000_000) {
-
-                return false;
-            }
-
-        } else if (employee instanceof PartTimeEmployee) {
-
-            if (value1 <= 0
-                    || value1 > 1_000_000
-                    || value2 <= 0
-                    || value2 > 24) {
-
-                return false;
-            }
-        }
-
-        // Validate all values before changing the employee.
-
-        employee.setName(normalizedName);
+        employee.setName(newName);
         employee.setAge(newAge);
-        employee.setPosition(normalizedPosition);
+        employee.setPosition(newPosition);
 
-        employee.getDepartment()
-                .setDepartment(newDepartment);
+        employee.getDepartment().setDepartment(newDepartment);
 
         if (employee instanceof FullTimeEmployee) {
 
@@ -108,38 +78,6 @@ public class EmployeeManager {
         saveToFile();
 
         return true;
-    }
-
-    private static String validateText(
-            String text,
-            String fieldName) {
-
-        if (text == null) {
-            throw new IllegalArgumentException(
-                    fieldName + " cannot be empty."
-            );
-        }
-
-        text = text.trim().replaceAll("\\s+", " ");
-
-        if (text.isEmpty() || text.length() > 50) {
-            throw new IllegalArgumentException(
-                    fieldName
-                    + " must contain 1 to 50 characters."
-            );
-        }
-
-        for (char c : text.toCharArray()) {
-
-            if (!Character.isLetter(c) && c != ' ') {
-                throw new IllegalArgumentException(
-                        fieldName
-                        + " must contain only letters and spaces."
-                );
-            }
-        }
-
-        return text;
     }
 
     public static Employee searchById(int id) {
@@ -167,19 +105,14 @@ public class EmployeeManager {
         return true;
     }
 
-    public static ArrayList<Employee> searchByName(
-            String name) {
+    public static ArrayList<Employee> searchByName(String name) {
 
         ArrayList<Employee> employeesByName =
                 new ArrayList<>();
 
         for (Employee employee : employees) {
 
-            if (employee.getName().equalsIgnoreCase(name)
-                    || employee.getName()
-                            .toLowerCase()
-                            .contains(name.toLowerCase())) {
-
+            if (employee.getName().equalsIgnoreCase(name) || employee.getName().toLowerCase().contains(name.toLowerCase())) {
                 employeesByName.add(employee);
             }
         }
@@ -187,17 +120,13 @@ public class EmployeeManager {
         return employeesByName;
     }
 
-    public static ArrayList<Employee> filterByDepartement(
-            DepartmentName department) {
+    public static ArrayList<Employee> filterByDepartement(DepartmentName department) {
 
-        ArrayList<Employee> employeesByDepartment =
-                new ArrayList<>();
+        ArrayList<Employee> employeesByDepartment = new ArrayList<>();
 
         for (Employee employee : employees) {
 
-            if (employee.getDepartment()
-                    .getDepartmentName()
-                    .equals(department)) {
+            if (employee.getDepartment().getDepartmentName().equals(department)) {
 
                 employeesByDepartment.add(employee);
             }
@@ -219,15 +148,11 @@ public class EmployeeManager {
         try {
 
             FileHandling.saveEmployees(employees);
-
             return true;
 
         } catch (IOException e) {
 
-            System.err.println(
-                    "Could not save employees: "
-                    + e.getMessage()
-            );
+            System.err.println("Could not save employees: " + e.getMessage());
 
             return false;
         }
@@ -241,17 +166,12 @@ public class EmployeeManager {
 
         } catch (IOException e) {
 
-            System.err.println(
-                    "Could not load employees: "
-                    + e.getMessage()
-            );
+            System.err.println("Could not load employees: " + e.getMessage());
 
             employees = new ArrayList<>();
 
             return false;
         }
-
-        // Continue ID numbering after the highest saved ID.
 
         int maxId = 0;
 
@@ -260,7 +180,6 @@ public class EmployeeManager {
         }
 
         Employee.count = maxId + 1;
-
         return true;
     }
 }

@@ -12,7 +12,6 @@ import java.awt.RenderingHints;
 
 import src.Frontend.mainframe.Theme;
 
-/** Button styling used only by EmployeeTablePanel. */
 public class EmployeeTableButton extends JButton {
 
     public EmployeeTableButton(String text, int width, int height) {

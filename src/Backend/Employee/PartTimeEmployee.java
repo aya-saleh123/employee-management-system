@@ -1,3 +1,4 @@
+
 package src.Backend.employee;
 
 import src.Backend.department.DepartmentName;
@@ -42,7 +43,11 @@ public class PartTimeEmployee extends Employee {
     }
 
     public void setHourlyPayRate(double hourlyPayRate) {
+        validateHourlyPayRate(hourlyPayRate);
+        this.hourlyPayRate = hourlyPayRate;
+    }
 
+    public static void validateHourlyPayRate(double hourlyPayRate) {
         if (!Double.isFinite(hourlyPayRate)
                 || hourlyPayRate <= 0
                 || hourlyPayRate > 1_000_000) {
@@ -52,12 +57,14 @@ public class PartTimeEmployee extends Employee {
                     + "and at most 1,000,000."
             );
         }
-
-        this.hourlyPayRate = hourlyPayRate;
     }
 
     public void setHours(double hours) {
+        validateHours(hours);
+        this.hours = hours;
+    }
 
+    public static void validateHours(double hours) {
         if (!Double.isFinite(hours)
                 || hours <= 0
                 || hours > 24) {
@@ -67,7 +74,5 @@ public class PartTimeEmployee extends Employee {
                     + "and at most 24."
             );
         }
-
-        this.hours = hours;
     }
 }

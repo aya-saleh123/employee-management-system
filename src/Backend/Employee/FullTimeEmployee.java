@@ -1,3 +1,4 @@
+
 package src.Backend.employee;
 
 import src.Backend.department.DepartmentName;
@@ -42,7 +43,11 @@ public class FullTimeEmployee extends Employee {
     }
 
     public void setBonus(double bonus) {
+        validateBonus(bonus);
+        this.bonus = bonus;
+    }
 
+    public static void validateBonus(double bonus) {
         if (!Double.isFinite(bonus)
                 || bonus < 0
                 || bonus > 1_000_000) {
@@ -51,12 +56,14 @@ public class FullTimeEmployee extends Employee {
                     "Bonus must be between 0 and 1,000,000."
             );
         }
-
-        this.bonus = bonus;
     }
 
     public void setBasicSalary(double basicSalary) {
+        validateBasicSalary(basicSalary);
+        this.basicSalary = basicSalary;
+    }
 
+    public static void validateBasicSalary(double basicSalary) {
         if (!Double.isFinite(basicSalary)
                 || basicSalary <= 0
                 || basicSalary > 1_000_000) {
@@ -66,7 +73,5 @@ public class FullTimeEmployee extends Employee {
                     + "and at most 1,000,000."
             );
         }
-
-        this.basicSalary = basicSalary;
     }
 }

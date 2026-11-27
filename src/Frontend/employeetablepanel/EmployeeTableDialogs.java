@@ -5,7 +5,6 @@ import java.awt.*;
 
 import src.Frontend.mainframe.Theme;
 
-/** Builds the themed information and confirmation dialogs for the employee table. */
 public final class EmployeeTableDialogs {
     private EmployeeTableDialogs() { }
 
@@ -13,7 +12,6 @@ public final class EmployeeTableDialogs {
         return Theme.dark ? Color.decode("#25213F") : Color.decode("#FFFFFF");
     }
 
-    // ================= THEMED MESSAGE =================
 
     public static void showThemedMessage(Component parent, 
             String title,
@@ -64,8 +62,6 @@ public final class EmployeeTableDialogs {
         dialog.setVisible(true);
     }
 
-    // ================= THEMED CONFIRMATION =================
-
     public static boolean showThemedConfirmation(Component parent, 
             String title,
             String message) {
@@ -84,20 +80,15 @@ public final class EmployeeTableDialogs {
 
         messagePanel.setBackground(dialogBackground());
 
-        // Purple warning icon
 
         JLabel icon = new JLabel(
                 new EmployeeTableIcons.MessageIcon(JOptionPane.WARNING_MESSAGE)
         );
 
-        // Plain label: no text box and no border
-
         JLabel messageLabel = createMessageLabel(message);
 
         messagePanel.add(icon, BorderLayout.WEST);
         messagePanel.add(messageLabel, BorderLayout.CENTER);
-
-        // Both buttons use Primary Dark
 
         JButton cancelButton = new EmployeeTableButton(
                 "Cancel", 100, 38
@@ -136,8 +127,6 @@ public final class EmployeeTableDialogs {
 
         return confirmed[0];
     }
-
-    // ================= DIALOG HELPERS =================
 
     private static JDialog createThemedDialog(String title, Component parent) {
 
