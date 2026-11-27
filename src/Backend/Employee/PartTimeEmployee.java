@@ -20,7 +20,7 @@ public double calculateSalary(){
 }
 
 public EmployeeType getType(){
-    return EmployeeType.PART_TIME;
+    return EmployeeType.Part_time;
 }
 
 public double getHourlyPayRate() {
