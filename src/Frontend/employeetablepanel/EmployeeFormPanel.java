@@ -336,7 +336,7 @@ public class EmployeeFormPanel extends JPanel {
                     value2Field.getText().trim()
             );
 
-            if (value1 <= 0 || value2 <= 0) {
+            if (value1 <= 0 || value2 < 0) {
                 throw new IllegalArgumentException(
                         "Salary values must be positive number above zero."
                 );
