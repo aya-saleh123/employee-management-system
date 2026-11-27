@@ -296,35 +296,24 @@ public class EmployeeFormPanel extends JPanel {
 
         try {
 
-            String name =
-                    nameField.getText().trim();
+            String name = validateTextField(
+                    nameField.getText(), "Name"
+            );
 
-            String position =
-                    positionField.getText().trim();
+            String position = validateTextField(
+                    positionField.getText(), "Position"
+            );
 
-            if (name.isEmpty() ||
-                    !name.matches("[\\p{L} ]+")) {
-
-                throw new IllegalArgumentException(
-                        "Enter a valid employee name."
-                );
-            }
-
-            if (position.isEmpty() ||
-                    !position.matches("[\\p{L} ]+")) {
-
-                throw new IllegalArgumentException(
-                        "Enter a valid position."
-                );
-            }
+            nameField.setText(name);
+            positionField.setText(position);
 
             int age = Integer.parseInt(
                     ageField.getText().trim()
             );
 
-            if (age <= 0 || age >=60 || age<16) {
+            if (age < 16 || age > 60) {
                 throw new IllegalArgumentException(
-                        "Age must be positive number and within legal working age."
+                        "Age must be between 16 and 60."
                 );
             }
 
@@ -336,18 +325,48 @@ public class EmployeeFormPanel extends JPanel {
                     value2Field.getText().trim()
             );
 
-            if (value1 <= 0 || value2 < 0) {
+            boolean fullTime =
+                    typeBox.getSelectedIndex() == 0;
+
+            if (!Double.isFinite(value1)
+                    || value1 <= 0
+                    || value1 > 1_000_000) {
+
                 throw new IllegalArgumentException(
-                        "Salary values must be positive number above zero."
+                        (fullTime
+                                ? "Basic salary"
+                                : "Hourly rate")
+                        + " must be greater than 0 and at most 1,000,000."
+                );
+            }
+
+            if (!Double.isFinite(value2)) {
+                throw new IllegalArgumentException(
+                        "Please enter a valid numeric value."
+                );
+            }
+
+            if (fullTime
+                    && (value2 < 0
+                    || value2 > 1_000_000)) {
+
+                throw new IllegalArgumentException(
+                        "Bonus must be between 0 and 1,000,000."
+                );
+            }
+
+            if (!fullTime
+                    && (value2 <= 0
+                    || value2 > 24)) {
+
+                throw new IllegalArgumentException(
+                        "Working hours must be greater than 0 and at most 24."
                 );
             }
 
             DepartmentName department =
                     (DepartmentName)
                             departmentBox.getSelectedItem();
-
-            boolean fullTime =
-                    typeBox.getSelectedIndex() == 0;
 
             if (update) {
 
@@ -457,6 +476,39 @@ public class EmployeeFormPanel extends JPanel {
                     JOptionPane.ERROR_MESSAGE
             );
         }
+    }
+
+    private String validateTextField(
+            String text,
+            String fieldName) {
+
+        if (text == null) {
+            throw new IllegalArgumentException(
+                    fieldName + " cannot be empty."
+            );
+        }
+
+        text = text.trim().replaceAll("\\s+", " ");
+
+        if (text.isEmpty()) {
+            throw new IllegalArgumentException(
+                    fieldName + " cannot be empty."
+            );
+        }
+
+        if (text.length() > 50) {
+            throw new IllegalArgumentException(
+                    fieldName + " must not exceed 50 characters."
+            );
+        }
+
+        if (!text.matches("[\\p{L} ]+")) {
+            throw new IllegalArgumentException(
+                    fieldName + " must contain letters and spaces only."
+            );
+        }
+
+        return text;
     }
 
     private void clearFields() {

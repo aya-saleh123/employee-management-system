@@ -1,46 +1,73 @@
 package src.Backend.employee;
-import src.Backend.department.*;
-import src.Backend.employee.Employee;
-import src.Backend.employee.EmployeeManager;
-import src.Backend.employee.EmployeeType;
 
-public class PartTimeEmployee extends Employee{
-private double hourlyPayRate;
-private double hours;
+import src.Backend.department.DepartmentName;
 
-public PartTimeEmployee(String name, int age, String position, DepartmentName departmentName, double hourlyPayRate, double hours) {
-    super(name, age, position, departmentName);
-    this.hourlyPayRate = hourlyPayRate;
-    this.hours = hours;
-    EmployeeManager.addEmployee(this);
-}
+public class PartTimeEmployee extends Employee {
 
-public double calculateSalary(){
-    return hourlyPayRate*hours;
-}
+    private double hourlyPayRate;
+    private double hours;
 
-public EmployeeType getType(){
-    return EmployeeType.Part_time;
-}
+    public PartTimeEmployee(
+            String name,
+            int age,
+            String position,
+            DepartmentName departmentName,
+            double hourlyPayRate,
+            double hours) {
 
-public double getHourlyPayRate() {
-    return hourlyPayRate;
-}
+        super(name, age, position, departmentName);
 
-public double getHours() {
-    return hours;
-}
+        setHourlyPayRate(hourlyPayRate);
+        setHours(hours);
 
-public void setHourlyPayRate(double hourlyPayRate) {
-     if (hourlyPayRate<0)
-        throw new IllegalArgumentException("Hourly payment rate cannot be negative number");
-    this.hourlyPayRate = hourlyPayRate;
-}
+        EmployeeManager.addEmployee(this);
+    }
 
-public void setHours(double hours) {
-     if (hours<0)
-        throw new IllegalArgumentException("Hours worked cannot be negative number");
-    this.hours = hours;
-}
+    @Override
+    public double calculateSalary() {
+        return hourlyPayRate * hours;
+    }
 
+    @Override
+    public EmployeeType getType() {
+        return EmployeeType.Part_time;
+    }
+
+    public double getHourlyPayRate() {
+        return hourlyPayRate;
+    }
+
+    public double getHours() {
+        return hours;
+    }
+
+    public void setHourlyPayRate(double hourlyPayRate) {
+
+        if (!Double.isFinite(hourlyPayRate)
+                || hourlyPayRate <= 0
+                || hourlyPayRate > 1_000_000) {
+
+            throw new IllegalArgumentException(
+                    "Hourly rate must be greater than 0 "
+                    + "and at most 1,000,000."
+            );
+        }
+
+        this.hourlyPayRate = hourlyPayRate;
+    }
+
+    public void setHours(double hours) {
+
+        if (!Double.isFinite(hours)
+                || hours <= 0
+                || hours > 24) {
+
+            throw new IllegalArgumentException(
+                    "Working hours must be greater than 0 "
+                    + "and at most 24."
+            );
+        }
+
+        this.hours = hours;
+    }
 }
