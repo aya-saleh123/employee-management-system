@@ -58,8 +58,8 @@ public abstract class Employee implements Serializable {
     }
 
     public void setAge(int age) {
-        if (age <= 0)
-            throw new IllegalArgumentException("Age must be positive number");
+        if (age <= 0 || age>=60)
+            throw new IllegalArgumentException("Age must be positive number and below 60");
         this.age = age;
     }
 

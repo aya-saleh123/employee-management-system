@@ -32,7 +32,7 @@ public FullTimeEmployee(String name, int age, String position,DepartmentName dep
     this.bonus = bonus;
  }
  public void setBasicSalary(double basicSalary) {
-     if (basicSalary<0)
+     if (basicSalary<=0)
         throw new IllegalArgumentException("Basic salary cannot be negative number");
     this.basicSalary = basicSalary;
  }
