@@ -496,33 +496,15 @@ public class EmployeeTablePanel extends JPanel {
                             ? ""
                             : employee.getName().toLowerCase();
 
-            String position =
-                    employee.getPosition() == null
-                            ? ""
-                            : employee.getPosition().toLowerCase();
-
             String departmentName =
                     employee.getDepartment()
                             .getDepartmentName()
                             .name();
 
-            String employeeType =
-                    employee.getType() == null
-                            ? ""
-                            : employee.getType()
-                                    .toString()
-                                    .toLowerCase();
-
             boolean matchesSearch =
                     String.valueOf(employee.getId())
                             .contains(searchText)
-                    || employeeName.contains(searchText)
-                    || position.contains(searchText)
-                    || departmentName.toLowerCase()
-                            .contains(searchText)
-                    || String.valueOf(employee.getAge())
-                            .contains(searchText)
-                    || employeeType.contains(searchText);
+                    || employeeName.contains(searchText);
 
             boolean matchesDepartment =
                     selectedDepartment == null
