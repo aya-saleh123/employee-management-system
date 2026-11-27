@@ -322,9 +322,9 @@ public class EmployeeFormPanel extends JPanel {
                     ageField.getText().trim()
             );
 
-            if (age <= 0 || age >=60) {
+            if (age <= 0 || age >=60 || age<16) {
                 throw new IllegalArgumentException(
-                        "Age must be positive number and below retirement age."
+                        "Age must be positive number and within legal working age."
                 );
             }
 
